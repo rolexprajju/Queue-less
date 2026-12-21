@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QueueLess smart queue management demo">
+  <title>QueueLess | Smart Queue Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="QueueLess home">
+      <span class="brand-mark">Q</span>
+      <span>Queue<span class="brand-light">Less</span><small>SMART QUEUE MANAGEMENT</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="live-dot"></span><span class="live-label">Demo system online</span>
+      <button class="icon-button" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      <button class="outline-button" id="logoutBtn" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="loginScreen" class="login-layout">
+      <div class="hero-panel">
+        <div class="eyebrow">A SMARTER WAY TO WAIT</div>
+        <h1>Your time is<br><span>worth more.</span></h1>
+        <p>Book a digital token, follow your queue live, and spend less time waiting around.</p>
+        <div class="hero-stats">
+          <div><strong>3</strong><span>Connected portals</span></div>
+          <div><strong>24/7</strong><span>Digital access demo</span></div>
+          <div><strong>1</strong><span>Simple dashboard</span></div>
+        </div>
+        <div class="hero-note">✦ Designed for hospitals, banks, colleges and public service centres.</div>
+      </div>
+      <div class="login-card">
+        <div class="eyebrow">WELCOME TO QUEUELESS</div>
+        <h2>Sign in to continue</h2>
+        <p class="muted">Choose a portal and use its demo credentials.</p>
+        <label for="portalSelect">Portal</label>
+        <select id="portalSelect">
+          <option value="user">User portal</option>
+          <option value="staff">Staff portal</option>
+          <option value="admin">Admin portal</option>
+        </select>
+        <label for="username">Username</label>
+        <input id="username" autocomplete="username" placeholder="Enter username">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+        <button class="primary-button full" id="loginBtn">Sign in <span>→</span></button>
+        <div class="demo-box">
+          <strong>Demo login details</strong>
+          <div><span>User</span><code>user / user123</code></div>
+          <div><span>Staff</span><code>staff / staff123</code></div>
+          <div><span>Admin</span><code>admin / admin123</code></div>
+        </div>
+        <p class="tiny muted">Educational prototype only. Do not enter real personal or sensitive information.</p>
+      </div>
+    </section>
+
+    <section id="appScreen" hidden>
+      <div class="welcome-row">
+        <div><div class="eyebrow" id="portalEyebrow">USER PORTAL</div><h1 id="welcomeTitle">Good day 👋</h1><p class="muted" id="welcomeSubtitle">Manage your queue from one place.</p></div>
+        <div class="date-chip"><span class="live-dot"></span><span id="clock">--:--:--</span></div>
+      </div>
+
+      <nav class="portal-nav" aria-label="Portal navigation">
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="queue">Queue board</button>
+        <button class="nav-item" data-view="insights" id="insightsNav">AI insights</button>
+        <button class="nav-item" data-view="manage" id="manageNav" hidden>Manage queue</button>
+      </nav>
+
+      <section id="overviewView" class="view">
+        <div class="metric-grid" id="metricGrid"></div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><div class="eyebrow">QUICK ACTION</div><h2>Get a token</h2></div><span class="panel-icon">＋</span></div>
+            <p class="muted">Choose a service to join its virtual queue.</p>
+            <label for="serviceSelect">Select service</label>
+            <select id="serviceSelect">
+              <option value="General consultation">General consultation</option>
+              <option value="Payments and accounts">Payments and accounts</option>
+              <option value="Student help desk">Student help desk</option>
+              <option value="Document verification">Document verification</option>
+            </select>
+            <label for="prioritySelect">Priority category</label>
+            <select id="prioritySelect">
+              <option value="Standard">Standard</option>
+              <option value="Assistance requested">Assistance requested</option>
+            </select>
+            <button class="primary-button full" id="bookTokenBtn">Generate my token <span>→</span></button>
+            <p class="tiny muted">Priority category is a request for staff review, not a guarantee of faster service.</p>
+          </article>
+          <article class="panel current-panel">
+            <div class="panel-heading"><div><div class="eyebrow">NOW SERVING</div><h2>Live queue</h2></div><span class="live-pill"><i></i> LIVE DEMO</span></div>
+            <div class="serving-number" id="servingNumber">Q001</div>
+            <p class="muted">Current token being served</p>
+            <div class="progress-track"><div id="queueProgress" class="progress-fill"></div></div>
+            <div class="between"><span class="muted tiny">Queue progress</span><strong id="progressLabel">0%</strong></div>
+            <div class="next-line">Next up: <strong id="nextToken">Q002</strong></div>
+          </article>
+        </div>
+        <article class="panel recent-panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent tokens</h2></div><button class="text-button" data-goto="queue">View queue →</button></div>
+          <div id="recentTokens"></div>
+        </article>
+      </section>
+
+      <section id="queueView" class="view" hidden>
+        <div class="section-heading"><div><div class="eyebrow">QUEUE MONITOR</div><h2>Queue board</h2><p class="muted">A shared view of active demo tokens.</p></div><button class="outline-button" id="refreshBtn">↻ Refresh</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Token</th><th>Service</th><th>Status</th><th>Estimated wait</th><th>Created</th></tr></thead><tbody id="queueTable"></tbody></table></div></div>
+      </section>
+
+      <section id="insightsView" class="view" hidden>
+        <div class="section-heading"><div><div class="eyebrow">SMART ASSISTANT</div><h2>Queue intelligence</h2><p class="muted">Rule-based estimates and operational suggestions from demo queue data.</p></div><span class="ai-badge">✦ AI-STYLE DEMO</span></div>
+        <div class="content-grid">
+          <article class="panel"><div class="eyebrow">WAIT ESTIMATE</div><h2 id="aiWait">Calculating…</h2><p class="muted">Estimated wait for a newly booked standard token.</p><div class="insight-line" id="waitInsight"></div></article>
+          <article class="panel"><div class="eyebrow">QUEUE HEALTH</div><h2 id="queueHealth">Balanced</h2><p class="muted">Based on the number of waiting tokens in this browser demo.</p><div class="health-meter"><span id="healthMeter"></span></div><div class="tiny muted" id="healthText"></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">SUGGESTED ACTIONS</div><h2>Operational recommendations</h2></div><span class="panel-icon">✦</span></div><ul id="recommendations" class="recommendations"></ul></article>
+        <p class="disclaimer">Note: “AI insights” are generated using transparent JavaScript rules and sample service-time assumptions. This is not a trained AI model or a guaranteed prediction.</p>
+      </section>
+
+      <section id="manageView" class="view" hidden>
+        <div class="section-heading"><div><div class="eyebrow">STAFF WORKSPACE</div><h2>Manage queue</h2><p class="muted">Call the next token and update service progress.</p></div><span class="live-pill"><i></i> STAFF CONTROL</span></div>
+        <div class="staff-actions panel">
+          <div><div class="eyebrow">CURRENTLY SERVING</div><div class="serving-number small-number" id="staffServing">—</div><p class="muted tiny" id="staffService">No active token</p></div>
+          <div class="action-buttons"><button class="primary-button" id="callNextBtn">Call next token →</button><button class="outline-button" id="completeBtn">Complete current</button></div>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">ACTIVE REQUESTS</div><h2>Token management</h2></div></div><div class="table-wrap"><table><thead><tr><th>Token</th><th>Service</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody id="manageTable"></tbody></table></div></article>
+      </section>
+    </section>
+  </main>
+
+  <footer><span>© 2026 QueueLess</span><span>Built with HTML · CSS · JavaScript</span><span>Prototype / demo data</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
